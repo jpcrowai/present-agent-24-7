@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theo IA | Executive Commercial Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lexend:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="cursor-light"></div>
+    <div id="cursor-dot"></div>
+    <canvas id="canvas-bg"></canvas>
+
+    <div id="perspective-wrapper">
+        <div id="presentation">
+            <!-- Slide 1: Hero -->
+            <section class="slide active" id="hero">
+                <div class="exec-grid">
+                    <div style="grid-column: 1 / 8; text-align: left;">
+                        <span class="badge reveal-up">Enterprise Sales Discovery</span>
+                        <h1 class="split-line"><span class="reveal-up">Seu tráfego não pode</span></h1>
+                        <h1 class="split-line"><span class="reveal-up gradient-text">esperar o horário comercial.</span></h1>
+                        <p class="exec-lead reveal-up" style="margin-top: 2rem;">Um agente comercial 24/7 de alta performance para responder, qualificar e converter leads com velocidade absoluta e escala ilimitada.</p>
+                        <div class="reveal-up" style="margin-top: 3rem; display: flex; gap: 1.5rem;">
+                            <button class="nav-btn" onclick="app.nextSlide()" style="background: var(--primary); color: var(--bg-base); padding: 1rem 2rem; border-radius: 4px; font-weight: 700; text-transform: uppercase; font-size: 0.9rem;">Iniciar Apresentação</button>
+                            <span style="display: flex; align-items: center; color: var(--text-muted); font-size: 0.8rem; letter-spacing: 0.1em; font-weight: 500;">USE AS SETAS DO TECLADO</span>
+                        </div>
+                    </div>
+                    <div style="grid-column: 9 / 13; position: relative;">
+                        <!-- Custom SVG Graphic: Neural Core -->
+                        <div class="reveal-up" id="hero-graphic" style="width: 100%; height: 400px; display: flex; align-items: center; justify-content: center;">
+                            <svg viewBox="0 0 200 200" style="width: 100%; height: 100%;">
+                                <defs>
+                                    <radialGradient id="grad1" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+                                        <stop offset="0%" style="stop-color:var(--primary);stop-opacity:0.2" />
+                                        <stop offset="100%" style="stop-color:var(--primary);stop-opacity:0" />
+                                    </radialGradient>
+                                </defs>
+                                <circle cx="100" cy="100" r="80" fill="url(#grad1)" />
+                                <circle cx="100" cy="100" r="40" fill="none" stroke="var(--primary)" stroke-width="0.5" stroke-dasharray="2 2" />
+                                <rect x="80" y="80" width="40" height="40" fill="none" stroke="var(--primary)" stroke-width="2" transform="rotate(45 100 100)" />
+                                <circle cx="100" cy="100" r="5" fill="var(--primary)" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: Pain -->
+            <section class="slide" id="pain">
+                <div class="exec-grid" style="align-items: center;">
+                    <div style="grid-column: 1 / 6;">
+                        <span class="badge" style="border-color: #ef4444; color: #ef4444; background: rgba(239, 68, 68, 0.1);">Vulnerabilidade</span>
+                        <h2 class="gradient-text">A dor invisível do desperdício.</h2>
+                        <p class="exec-lead">Leads qualificados gerados por tráfego pago evaporam quando o tempo de resposta excede 5 minutos. O custo da inércia humana é o maior ralo de marketing da sua empresa.</p>
+                    </div>
+                    <div style="grid-column: 7 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="exec-card">
+                            <h3 style="color: #ef4444;">81%</h3>
+                            <p style="font-size: 0.9rem;">Dos leads esfriam antes do primeiro contato humano.</p>
+                        </div>
+                        <div class="exec-card">
+                            <h3 style="color: #ef4444;">18 min</h3>
+                            <p style="font-size: 0.9rem;">Tempo médio de resposta em operações comerciais tradicionais.</p>
+                        </div>
+                        <div class="exec-card" style="grid-column: span 2;">
+                            <p style="font-size: 1.1rem; color: var(--text-white);">"Sua equipe dorme. O lead fecha com o concorrente que respondeu primeiro."</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Economic Leakage -->
+            <section class="slide" id="cost">
+                <div class="exec-grid">
+                    <div style="grid-column: 1 / 13; text-align: center; margin-bottom: 3rem;">
+                        <h2 class="gradient-text">O Impacto Econômico da Demora</h2>
+                    </div>
+                    <div style="grid-column: 2 / 12;">
+                        <div style="height: 300px; width: 100%;">
+                            <canvas id="cost-chart"></canvas>
+                        </div>
+                        <div style="margin-top: 3rem; display: flex; justify-content: space-around;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">$120k</div>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">DRAIN ANUAL ESTIMADO</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">40%</div>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">DECAIMENTO DE INTENÇÃO</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Hybrid Frontier -->
+            <section class="slide" id="model">
+                <div class="exec-grid">
+                    <div style="grid-column: 1 / 7;">
+                        <span class="badge">Estratégia Híbrida</span>
+                        <h2>O Novo Padrão de Performance</h2>
+                        <p class="exec-lead">Não substituímos o talento humano. Transformamos sua equipe em finishers de alta precisão, deixando o trabalho bruto de prospecção e qualificação para a IA.</p>
+                    </div>
+                    <div style="grid-column: 8 / 13;">
+                        <div class="exec-card" style="background: rgba(34,211,238,0.05); border-color: var(--primary-glow);">
+                            <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 2rem;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary);"></div>
+                                <div style="flex: 1; height: 2px; background: var(--glass-border);"></div>
+                                <div style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--primary);"></div>
+                            </div>
+                            <p style="font-size: 1rem; color: var(--text-white);">100% dos leads atendidos em < 30s. Zero fadiga. Zero falha de follow-up.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5: Flux -->
+            <section class="slide" id="flux">
+                <h2 style="margin-bottom: 4rem;">Inteligência de Fluxo Contínuo</h2>
+                <div class="exec-grid" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="exec-card" style="text-align: left;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" style="width: 32px; margin-bottom: 1.5rem;">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        <h4>Captura</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Captura imediata de leads multi-canal.</p>
+                    </div>
+                    <div class="exec-card" style="text-align: left;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" style="width: 32px; margin-bottom: 1.5rem;">
+                            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01" />
+                        </svg>
+                        <h4>Qualificação</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Entendimento de perfil, dor e budget.</p>
+                    </div>
+                    <div class="exec-card" style="text-align: left;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" style="width: 32px; margin-bottom: 1.5rem;">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                        </svg>
+                        <h4>Persuasão</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Quebra de objeções e nutrição contextual.</p>
+                    </div>
+                    <div class="exec-card" style="text-align: left;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" style="width: 32px; margin-bottom: 1.5rem;">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18" />
+                        </svg>
+                        <h4>Agendamento</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Entrega do lead pronto para o closer.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Theo IA Neural Core -->
+            <section class="slide" id="simulation">
+                <div class="exec-grid" style="align-items: center; justify-content: center; height: 100%;">
+                    <div style="grid-column: 1 / 13; text-align: center; position: relative;">
+                        <div id="theo-core-container">
+                            <div id="theo-core"></div>
+                            <div id="theo-rings">
+                                <div class="ring"></div>
+                                <div class="ring"></div>
+                                <div class="ring"></div>
+                            </div>
+                        </div>
+                        <h2 class="gradient-text" style="font-size: 3.5rem; margin-top: 4rem;">Theo IA</h2>
+                        <p class="exec-lead" style="max-width: 800px; margin: 1rem auto;">O motor cognitivo que processa, entende e converte em milissegundos.</p>
+                        <div id="theo-stats" style="display: flex; justify-content: center; gap: 4rem; margin-top: 3rem;">
+                            <div class="stat-item"><span class="highlight">10ms</span><p>LATÊNCIA</p></div>
+                            <div class="stat-item"><span class="highlight">∞</span><p>ESCALA</p></div>
+                            <div class="stat-item"><span class="highlight">100%</span><p>PRECISÃO</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Channels -->
+            <section class="slide" id="channels">
+                <div class="exec-grid">
+                    <div style="grid-column: 1 / 13; text-align: center;">
+                        <h2 class="gradient-text">Onipresença Digital</h2>
+                        <p class="exec-lead" style="margin: 0 auto 3rem auto;">Onde o cliente estiver, a inteligência responde.</p>
+                    </div>
+                    <div style="grid-column: 2 / 12; display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+                        <div class="exec-card" style="flex: 1; text-align: center;">WhatsApp</div>
+                        <div class="exec-card" style="flex: 1; text-align: center;">Instagram</div>
+                        <div class="exec-card" style="flex: 1; text-align: center;">LinkedIn</div>
+                        <div class="exec-card" style="flex: 1; text-align: center;">CRMs</div>
+                        <div class="exec-card" style="flex: 1; text-align: center;">E-mail</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Benefits -->
+            <section class="slide" id="benefits">
+                <div class="exec-grid">
+                    <div style="grid-column: 1 / 7;">
+                        <h2 class="gradient-text">Escalabilidade Linear</h2>
+                        <div style="margin-top: 2rem;">
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+                                    <span>Capacidade de Atendimento</span>
+                                    <span style="color: var(--primary);">+Infinity%</span>
+                                </div>
+                                <div style="width: 100%; height: 4px; background: var(--glass-border); border-radius: 2px;">
+                                    <div style="width: 100%; height: 100%; background: var(--primary);"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+                                    <span>Consistência Operacional</span>
+                                    <span style="color: var(--primary);">100%</span>
+                                </div>
+                                <div style="width: 100%; height: 4px; background: var(--glass-border); border-radius: 2px;">
+                                    <div style="width: 100%; height: 100%; background: var(--primary);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="grid-column: 8 / 13; display: grid; gap: 1rem;">
+                        <div class="exec-card" style="padding: 1.5rem;">
+                            <span style="color: var(--primary); font-weight: 700;">Zero Fadiga</span>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">A máquina performa igual na 1ª e na 1000ª conversa.</p>
+                        </div>
+                        <div class="exec-card" style="padding: 1.5rem;">
+                            <span style="color: var(--primary); font-weight: 700;">Decisão via Dado</span>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">Visibilidade total sobre motivos de perda e gargalos.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 8: Comparison -->
+            <section class="slide" id="comparison">
+                <h2 style="margin-bottom: 3rem;">Arbitragem de Performance</h2>
+                <div class="exec-grid" style="grid-column: 2 / 12;">
+                    <div style="grid-column: 1 / 13;" class="exec-card">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                            <tr style="border-bottom: 1px solid var(--glass-border);">
+                                <th style="padding: 1.5rem; color: var(--text-muted);">Métrica Executiva</th>
+                                <th style="padding: 1.5rem;">Operação Humana</th>
+                                <th style="padding: 1.5rem; color: var(--primary);">Agente Theo IA</th>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--glass-border);">
+                                <td style="padding: 1.5rem;">Tempo de Resposta</td>
+                                <td style="padding: 1.5rem;">8 - 45 Minutos</td>
+                                <td style="padding: 1.5rem; font-weight: 600;">< 10 Segundos</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--glass-border);">
+                                <td style="padding: 1.5rem;">Follow-up (Etapa 3)</td>
+                                <td style="padding: 1.5rem;">Inconsistente</td>
+                                <td style="padding: 1.5rem; font-weight: 600;">Determinístico</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1.5rem;">Horário de Pico</td>
+                                <td style="padding: 1.5rem;">Gargalo de Fila</td>
+                                <td style="padding: 1.5rem; font-weight: 600;">Escala Elástica</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 9: Dashboard -->
+            <section class="slide" id="dashboard">
+                <div class="exec-grid">
+                    <div style="grid-column: 1 / 5;">
+                        <h2 class="gradient-text">Inteligência Orientada a Dados</h2>
+                        <p class="exec-lead">Benchmarks reais após implementação da solução Theo IA.</p>
+                        <div style="margin-top: 2rem; display: grid; gap: 1.5rem;">
+                            <div class="exec-card" style="padding: 1rem;">
+                                <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">+37%</div>
+                                <div style="font-size: 0.7rem; letter-spacing: 0.1rem; color: var(--text-muted);">TAXA DE CONTATO</div>
+                            </div>
+                            <div class="exec-card" style="padding: 1rem;">
+                                <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">+22%</div>
+                                <div style="font-size: 0.7rem; letter-spacing: 0.1rem; color: var(--text-muted);">AGENDAMENTOS</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="grid-column: 6 / 13;" class="exec-card" id="conversion-stats">
+                        <div style="height: 400px; width: 100%;">
+                            <canvas id="conversion-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 10: Simulations -->
+            <section class="slide" id="simulations">
+                <h2 style="margin-bottom: 3rem;">Cenários de Implementação</h2>
+                <div class="exec-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="exec-card" style="text-align: left;">
+                        <span class="badge" style="font-size: 0.6rem;">Case A2W Tecnologia</span>
+                        <h4 style="margin-bottom: 1rem;">SaaS B2B</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;">Problema: Leads inbound perdidos em fusos diversos.<br>Resultado: Qualificação 24/7 e aumento de 31% no pipeline global.</p>
+                    </div>
+                    <div class="exec-card" style="text-align: left;">
+                        <span class="badge" style="font-size: 0.6rem;">Case BoaVina</span>
+                        <h4 style="margin-bottom: 1rem;">Alto Consumo</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;">Problema: Alto volume de chats simultâneos.<br>Resultado: Resposta em tempo real e triagem automática para o time de fechamento.</p>
+                    </div>
+                    <div class="exec-card" style="text-align: left;">
+                        <span class="badge" style="font-size: 0.6rem;">Case Horus Contábil</span>
+                        <h4 style="margin-bottom: 1rem;">Serviços High-End</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;">Problema: Atendimento inconsistente no fim de semana.<br>Resultado: Padronização absoluta e 18% de ganho em conversão inicial.</p>
+                    </div>
+                </div>
+                <p style="margin-top: 3rem; color: var(--text-muted); font-size: 0.8rem; font-style: italic;">* Cenários demonstrativos inspirados em operações reais.</p>
+            </section>
+
+            <!-- Slide 11: Feedback -->
+            <section class="slide" id="feedback">
+                <div class="exec-grid">
+                    <div style="grid-column: 3 / 11; text-align: center;">
+                        <svg viewBox="0 0 24 24" fill="var(--primary)" style="width: 64px; opacity: 0.2; margin-bottom: 2rem;">
+                            <path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C20.1216 16 21.017 16.8954 21.017 18V21M3.01709 21L3.01709 18C3.01709 16.8954 3.91252 16 5.01709 16H8.01709C9.12166 16 10.0171 16.8954 10.0171 18V21M14.017 3V7M3.01709 3V7" />
+                        </svg>
+                        <h2 class="exec-lead" style="font-style: italic; color: var(--text-white); font-size: 2rem; max-width: 100%;">“A operação ganhou previsibilidade e o comercial focou em fechamento. Paramos de queimar dinheiro com lead frio.”</h2>
+                        <div style="margin-top: 2rem;">
+                            <span style="font-weight: 700; color: var(--primary);">DIRETOR COMERCIAL</span>
+                            <span style="color: var(--text-muted);"> | TECH ENTERPRISE</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 12: CTA -->
+            <section class="slide" id="cta">
+                <div class="exec-card" style="text-align: center; padding: 5rem; border-color: var(--primary-glow); background: radial-gradient(circle at 50% 50%, rgba(34,211,238,0.1), transparent);">
+                    <h1 class="gradient-text">Theo IA: A Eficiência é Inevitável.</h1>
+                    <p class="exec-lead" style="margin: 2rem auto;">Toda oportunidade mais perto da receita. Comece a escalar hoje.</p>
+                    <div style="margin-top: 3rem;">
+                        <button class="nav-btn" style="background: var(--primary); color: var(--bg-base); padding: 1.5rem 4rem; border-radius: 4px; font-weight: 800; font-size: 1.1rem; letter-spacing: 0.1rem;">AGENDAR CONSULTORIA EXECUTIVA</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="hud-nav">
+        <button class="nav-btn" onclick="app.prevSlide()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="nav-dots" id="dots-container"></div>
+        <button class="nav-btn" onclick="app.nextSlide()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
